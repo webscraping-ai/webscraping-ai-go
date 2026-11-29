@@ -194,7 +194,8 @@ func (c *Client) Selected(ctx context.Context, opts *SelectedOptions) (string, e
 
 // SelectedMultiple calls GET /selected-multiple and returns the matched
 // elements as [][]string. See SelectedMultipleResult for the response
-// shape — the API returns one outer wrapper, not a flat list.
+// shape — the API currently returns a single inner array, not one per
+// selector.
 //
 // opts.Selectors is optional; when empty the API returns the whole-page
 // HTML (subject to the other options).

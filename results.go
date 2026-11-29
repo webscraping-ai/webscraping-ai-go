@@ -6,8 +6,20 @@ import "encoding/json"
 type AccountInfo struct {
 	// Email is the account email.
 	Email string `json:"email"`
-	// RemainingAPICalls is the remaining credit count for the period.
+	// RemainingAPICalls is the remaining monthly credit count.
+	//
+	// Deprecated: alias of RemainingMonthlyCredits, kept for backward
+	// compatibility. Use RemainingMonthlyCredits or RemainingTotalCredits.
 	RemainingAPICalls int `json:"remaining_api_calls"`
+	// RemainingMonthlyCredits is the remaining monthly credit count on the
+	// subscription plan (excludes pay-as-you-go credits).
+	RemainingMonthlyCredits int `json:"remaining_monthly_credits"`
+	// RemainingPaygCredits is the remaining pay-as-you-go credit count,
+	// consumed after the monthly quota is exhausted.
+	RemainingPaygCredits int `json:"remaining_payg_credits"`
+	// RemainingTotalCredits is the total remaining credit count (monthly
+	// plus pay-as-you-go).
+	RemainingTotalCredits int `json:"remaining_total_credits"`
 	// ResetsAt is the UNIX timestamp of the next billing cycle start, at
 	// which the remaining API calls quota resets.
 	ResetsAt int `json:"resets_at"`
@@ -28,10 +40,10 @@ type FieldsResult struct {
 // SelectedMultipleResult is the parsed response from
 // Client.SelectedMultiple.
 //
-// The API currently returns [][]string (one outer wrapper containing
-// the concatenated matches for all selectors), not the flat []string
-// the spec implies. The client passes the shape through verbatim — see
-// README.
+// The spec documents one inner array per requested selector, in request
+// order. The API currently returns a single inner array with every match
+// for all selectors in document order (a known server bug); handle both
+// shapes. The client passes the response through verbatim — see README.
 type SelectedMultipleResult [][]string
 
 // SerpResult is the parsed response from Client.Serp. Field names follow

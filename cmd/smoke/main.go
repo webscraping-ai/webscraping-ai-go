@@ -67,8 +67,8 @@ func main() {
 			if err != nil {
 				return "", err
 			}
-			return fmt.Sprintf("email=%s remaining=%d resets_at=%d concurrency=%d",
-				info.Email, info.RemainingAPICalls, info.ResetsAt, info.RemainingConcurrency), nil
+			return fmt.Sprintf("email=%s remaining_total=%d resets_at=%d concurrency=%d",
+				info.Email, info.RemainingTotalCredits, info.ResetsAt, info.RemainingConcurrency), nil
 		}},
 		{"html", func() (string, error) {
 			return nonEmpty(client.HTML(ctx, &webscrapingai.HTMLOptions{CommonOptions: common, URL: target}))
@@ -77,13 +77,13 @@ func main() {
 			return nonEmpty(client.Text(ctx, &webscrapingai.TextOptions{CommonOptions: common, URL: target}))
 		}},
 		{"selected", func() (string, error) {
-			return nonEmpty(client.Selected(ctx, &webscrapingai.SelectedOptions{CommonOptions: common, URL: target, Selector: "h1"}))
+			return nonEmpty(client.Selected(ctx, &webscrapingai.SelectedOptions{CommonOptions: common, URL: target, Selector: "title"}))
 		}},
 		{"selected_multiple", func() (string, error) {
 			out, err := client.SelectedMultiple(ctx, &webscrapingai.SelectedMultipleOptions{
 				CommonOptions: common,
 				URL:           target,
-				Selectors:     []string{"h1", "p"},
+				Selectors:     []string{"title", "p"},
 			})
 			if err != nil {
 				return "", err

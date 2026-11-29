@@ -98,7 +98,7 @@ func TestNewClient_BaseURLTrimsTrailingSlashes(t *testing.T) {
 func TestClient_Account(t *testing.T) {
 	srv, cap := newTestServer(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`{"email":"vlad@example.com","remaining_api_calls":12345,"resets_at":1780358400,"remaining_concurrency":7}`))
+		_, _ = w.Write([]byte(`{"email":"vlad@example.com","remaining_api_calls":12345,"remaining_monthly_credits":12345,"remaining_payg_credits":500,"remaining_total_credits":12845,"resets_at":1780358400,"remaining_concurrency":7}`))
 	})
 	defer srv.Close()
 	c := newTestClient(t, srv)
@@ -108,6 +108,8 @@ func TestClient_Account(t *testing.T) {
 		t.Fatalf("Account: %v", err)
 	}
 	if info.Email != "vlad@example.com" || info.RemainingAPICalls != 12345 ||
+		info.RemainingMonthlyCredits != 12345 || info.RemainingPaygCredits != 500 ||
+		info.RemainingTotalCredits != 12845 ||
 		info.ResetsAt != 1780358400 || info.RemainingConcurrency != 7 {
 		t.Fatalf("unexpected AccountInfo: %+v", info)
 	}
