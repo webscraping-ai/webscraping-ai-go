@@ -11,6 +11,7 @@ documented in this file.
 - Docs: `Selected` without a selector, or with one that matches nothing, returns a 400 "Element not found"; it never returns the whole page. `Format: "json"` wraps the body as `{"result": ...}`, not `{"html": ...}`.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or null. `GL` defaults to the country of `Location`, `Lat`/`Lon` or `UULE`, otherwise `us`. The `/data` example now shows type `book` and currency `£`. `/data` can return retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `Question`/`Fields` a 500 `ai_unavailable` (not charged).
 - `cmd/smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
+- `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits`; `RemainingAPICalls` is deprecated (alias of the monthly count). Docs: examples and `cmd/smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultiple` docs say the spec documents one array per selector while the API currently returns a single inner array (known server bug); `JSScript` is only run by `HTML`.
 
 ## 4.3.0 — 2026-10-24
 ### Added

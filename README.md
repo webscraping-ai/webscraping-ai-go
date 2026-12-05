@@ -70,14 +70,14 @@ func main() {
     // CSS-selected HTML
     heading, _ := client.Selected(ctx, &webscrapingai.SelectedOptions{
         URL:      "https://example.com",
-        Selector: "h1",
+        Selector: "title",
     })
     fmt.Println(heading)
 
     // Multiple selectors at once
     parts, _ := client.SelectedMultiple(ctx, &webscrapingai.SelectedMultipleOptions{
         URL:       "https://example.com",
-        Selectors: []string{"h1", "p"},
+        Selectors: []string{"title", "p"},
     })
     fmt.Println(parts)
 
@@ -125,7 +125,7 @@ func main() {
     if err != nil {
         log.Fatal(err)
     }
-    fmt.Printf("%s — %d remaining\n", info.Email, info.RemainingAPICalls)
+    fmt.Printf("%s — %d remaining\n", info.Email, info.RemainingTotalCredits)
 }
 ```
 
@@ -439,9 +439,10 @@ It is not charged; try again.
   `{Result: {"title": "...", "price": "..."}}`. Access via
   `fields.Result["title"]`. Every value is a string or null (a null
   decodes to `""`).
-- **`SelectedMultiple`** returns `[][]string`, not the flat `[]string`
-  the spec implies — one outer wrapper containing all matches. This one
-  differs from the OpenAPI spec; every official SDK reproduces it.
+- **`SelectedMultiple`** returns `[][]string`. The spec documents one
+  inner array per requested selector, in request order; the API currently
+  returns a single inner array with every match in document order (a known
+  server bug). Handle both shapes.
 
 ## Development
 

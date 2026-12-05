@@ -36,6 +36,7 @@ type CommonOptions struct {
 	// ErrorOnRedirect causes the API to return a 5xx on redirects.
 	ErrorOnRedirect *bool
 	// JSScript is a custom JavaScript snippet to evaluate on the page.
+	// Only HTML runs it; the other endpoints accept and ignore it.
 	JSScript string
 }
 
