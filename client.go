@@ -149,7 +149,8 @@ func (c *Client) HTML(ctx context.Context, opts *HTMLOptions) (string, error) {
 	return string(body), nil
 }
 
-// Text calls GET /text and returns the page's visible text. When
+// Text calls GET /text and returns the page as Markdown (boilerplate
+// stripped; headings, lists and links kept). When
 // opts.TextFormat is "json" the response is a JSON envelope; the client
 // returns the raw body for the caller to parse.
 func (c *Client) Text(ctx context.Context, opts *TextOptions) (string, error) {
@@ -197,8 +198,7 @@ func (c *Client) Selected(ctx context.Context, opts *SelectedOptions) (string, e
 // shape — the API currently returns a single inner array, not one per
 // selector.
 //
-// opts.Selectors is optional; when empty the API returns the whole-page
-// HTML (subject to the other options).
+// opts.Selectors is required; without it the API returns `[[]]` (billed).
 func (c *Client) SelectedMultiple(ctx context.Context, opts *SelectedMultipleOptions) (SelectedMultipleResult, error) {
 	if opts == nil || opts.URL == "" {
 		return nil, errors.New("webscrapingai: SelectedMultiple requires opts.URL")

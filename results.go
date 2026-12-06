@@ -101,8 +101,9 @@ type SerpSearchInformation struct {
 	// ShowingResultsFor is the auto-corrected query, set only when the
 	// engine applied a spelling fix.
 	ShowingResultsFor *string `json:"showing_results_for,omitempty"`
-	// TotalResults is the engine's estimated total result count, set
-	// only when the upstream page reports it.
+	// TotalResults was the engine's estimated total result count.
+	//
+	// Deprecated: the API no longer returns this field; it is always nil.
 	TotalResults *int64 `json:"total_results,omitempty"`
 }
 

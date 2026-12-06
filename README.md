@@ -60,7 +60,7 @@ func main() {
     }
     fmt.Println(html)
 
-    // Visible text
+    // Page as Markdown (boilerplate stripped)
     text, _ := client.Text(ctx, &webscrapingai.TextOptions{
         URL:        "https://example.com",
         TextFormat: "json",
@@ -181,8 +181,7 @@ if serp.Pagination.Next != nil {
 ```
 
 Optional response fields (`Snippet`, `Date`, `ShowingResultsFor`,
-`TotalResults`, `Pagination.Next`) are pointers and are `nil` when the
-API omits them; `RelatedSearches` is `nil` when the page shows none.
+`Pagination.Next`) are pointers and are `nil` when the API omits them; `RelatedSearches` is `nil` when the page shows none.
 
 ### Location and multiple pages
 

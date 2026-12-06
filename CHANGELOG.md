@@ -6,6 +6,8 @@ documented in this file.
 ## [Unreleased]
 ### Changed
 
+- Deprecated `SerpSearchInformation.TotalResults` (`SerpResult.SearchInformation.TotalResults`): the API no longer returns `total_results`, so it is always nil. The field stays for compatibility.
+- Docs: `Text` returns the page as Markdown (boilerplate stripped), not "visible text". `SelectedMultiple`'s doc said `Selectors` was optional and that an empty list returned the whole page; it is required, and without it the API returns `[[]]` (billed).
 - Docs: `DataOptions.Country` has no fixed `"us"` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.
 - Docs: `Timeout` max is 25000 ms (larger values are capped); `JSTimeout` max is 20000 ms. `Proxy` also accepts `"auto"` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `CustomProxy`).
 - Docs: `Selected` without a selector, or with one that matches nothing, returns a 400 "Element not found"; it never returns the whole page. `Format: "json"` wraps the body as `{"result": ...}`, not `{"html": ...}`.
