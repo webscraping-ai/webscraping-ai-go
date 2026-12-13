@@ -259,7 +259,7 @@ func TestClient_Selected_OptionalSelector(t *testing.T) {
 func TestClient_SelectedMultiple(t *testing.T) {
 	srv, cap := newTestServer(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`[["Title","First para"]]`))
+		_, _ = w.Write([]byte(`[["Title"],["First para"]]`))
 	})
 	defer srv.Close()
 	c := newTestClient(t, srv)
@@ -271,7 +271,7 @@ func TestClient_SelectedMultiple(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SelectedMultiple: %v", err)
 	}
-	if len(out) != 1 || len(out[0]) != 2 || out[0][0] != "Title" {
+	if len(out) != 2 || out[0][0] != "Title" || out[1][0] != "First para" {
 		t.Fatalf("unexpected shape: %+v", out)
 	}
 	// Selectors must repeat the same key without brackets.
@@ -280,10 +280,12 @@ func TestClient_SelectedMultiple(t *testing.T) {
 	}
 }
 
-func TestClient_SelectedMultiple_OptionalSelectors(t *testing.T) {
+// Selectors is required by the API; without it the API returns a billed
+// [[]]. The client does not validate it, it only omits the param.
+func TestClient_SelectedMultiple_NoSelectorsOmitsParam(t *testing.T) {
 	srv, cap := newTestServer(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_, _ = w.Write([]byte(`[["whole page"]]`))
+		_, _ = w.Write([]byte(`[[]]`))
 	})
 	defer srv.Close()
 	c := newTestClient(t, srv)
@@ -292,7 +294,7 @@ func TestClient_SelectedMultiple_OptionalSelectors(t *testing.T) {
 	if err != nil {
 		t.Fatalf("SelectedMultiple: %v", err)
 	}
-	if len(out) != 1 || len(out[0]) != 1 || out[0][0] != "whole page" {
+	if len(out) != 1 || len(out[0]) != 0 {
 		t.Fatalf("unexpected shape: %+v", out)
 	}
 	// With no selectors, the param must be omitted entirely.
@@ -351,6 +353,8 @@ func TestClient_Fields(t *testing.T) {
 
 // --- Serp -------------------------------------------------------------
 
+// serpBody keeps search_information.total_results (no longer returned by the
+// API) only to check that the deprecated TotalResults field still decodes.
 const serpBody = `{
   "search_parameters": {"engine":"google","q":"coffee machines","gl":"de","hl":"de","page":2,"location_used":"Berlin,Berlin,Germany","lat":52.52,"lon":13.405},
   "search_information": {"query_displayed":"coffee machines","organic_results_state":"Results for exact spelling","total_results":160000000},
