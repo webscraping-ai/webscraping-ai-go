@@ -41,8 +41,9 @@ type FieldsResult struct {
 // Client.SelectedMultiple.
 //
 // It holds one inner array per requested selector, in request order, each
-// with the HTML of every element that selector matched. The client passes
-// the response through verbatim — see README.
+// with the inner HTML of every element that selector matched (empty when
+// nothing matches). The client passes the response through verbatim — see
+// README.
 type SelectedMultipleResult [][]string
 
 // SerpResult is the parsed response from Client.Serp. Field names follow

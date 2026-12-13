@@ -439,8 +439,8 @@ It is not charged; try again.
   `fields.Result["title"]`. Every value is a string or null (a null
   decodes to `""`).
 - **`SelectedMultiple`** returns `[][]string`: one inner array per
-  requested selector, in request order, each with the HTML of every element
-  that selector matched.
+  requested selector, in request order, each with the inner HTML of every
+  element that selector matched (empty when nothing matches).
 
 ## Development
 
