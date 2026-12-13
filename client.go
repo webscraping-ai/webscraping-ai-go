@@ -194,9 +194,8 @@ func (c *Client) Selected(ctx context.Context, opts *SelectedOptions) (string, e
 }
 
 // SelectedMultiple calls GET /selected-multiple and returns the matched
-// elements as [][]string. See SelectedMultipleResult for the response
-// shape — the API currently returns a single inner array, not one per
-// selector.
+// elements as [][]string: one inner array per selector, in request order.
+// See SelectedMultipleResult.
 //
 // opts.Selectors is required; without it the API returns `[[]]` (billed).
 func (c *Client) SelectedMultiple(ctx context.Context, opts *SelectedMultipleOptions) (SelectedMultipleResult, error) {

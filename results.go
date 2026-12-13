@@ -40,10 +40,9 @@ type FieldsResult struct {
 // SelectedMultipleResult is the parsed response from
 // Client.SelectedMultiple.
 //
-// The spec documents one inner array per requested selector, in request
-// order. The API currently returns a single inner array with every match
-// for all selectors in document order (a known server bug); handle both
-// shapes. The client passes the response through verbatim — see README.
+// It holds one inner array per requested selector, in request order, each
+// with the HTML of every element that selector matched. The client passes
+// the response through verbatim — see README.
 type SelectedMultipleResult [][]string
 
 // SerpResult is the parsed response from Client.Serp. Field names follow

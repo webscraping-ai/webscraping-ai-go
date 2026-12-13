@@ -438,10 +438,9 @@ It is not charged; try again.
   `{Result: {"title": "...", "price": "..."}}`. Access via
   `fields.Result["title"]`. Every value is a string or null (a null
   decodes to `""`).
-- **`SelectedMultiple`** returns `[][]string`. The spec documents one
-  inner array per requested selector, in request order; the API currently
-  returns a single inner array with every match in document order (a known
-  server bug). Handle both shapes.
+- **`SelectedMultiple`** returns `[][]string`: one inner array per
+  requested selector, in request order, each with the HTML of every element
+  that selector matched.
 
 ## Development
 
