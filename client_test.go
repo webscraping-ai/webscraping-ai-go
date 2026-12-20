@@ -720,6 +720,23 @@ func TestClient_Serp_LocationAndPages(t *testing.T) {
 	}
 }
 
+func TestClient_Serp_PagesCappedAtPage3(t *testing.T) {
+	srv, _ := newTestServer(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"organic_results":[],"pagination":{"current":2,"pages_returned":2,"pages_capped":true}}`))
+	})
+	defer srv.Close()
+	c := newTestClient(t, srv)
+
+	out, err := c.Serp(context.Background(), &SerpOptions{Q: "coffee", Page: intPtr(2), Pages: intPtr(3)})
+	if err != nil {
+		t.Fatalf("Serp: %v", err)
+	}
+	p := out.Pagination
+	if !p.PagesCapped || p.Next != nil || p.PagesReturned == nil || *p.PagesReturned != 2 {
+		t.Fatalf("Pagination = %+v", p)
+	}
+}
+
 func TestClient_Serp_SinglePageOmitsPagesFields(t *testing.T) {
 	srv, _ := newTestServer(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(serpBody))
@@ -733,7 +750,7 @@ func TestClient_Serp_SinglePageOmitsPagesFields(t *testing.T) {
 	}
 	sp := out.SearchParameters
 	if sp.Pages != nil || sp.LocationRequested != nil || sp.Radius != nil ||
-		out.OrganicResults[0].Page != nil || out.Pagination.PagesReturned != nil {
+		out.OrganicResults[0].Page != nil || out.Pagination.PagesReturned != nil || out.Pagination.PagesCapped {
 		t.Fatalf("absent optional fields should be nil: %+v", out)
 	}
 	// Without a location the search still runs from the GL capital.

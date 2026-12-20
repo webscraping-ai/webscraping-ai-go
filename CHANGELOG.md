@@ -14,6 +14,8 @@ documented in this file.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or null. `GL` defaults to the country of `Location`, `Lat`/`Lon` or `UULE`, otherwise `us`. The `/data` example now shows type `book` and currency `£`. `/data` can return retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `Question`/`Fields` a 500 `ai_unavailable` (not charged).
 - `cmd/smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits`; `RemainingAPICalls` is deprecated (alias of the monthly count). Docs: examples and `cmd/smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultiple` docs say the response holds one array per selector, in request order; `JSScript` is only run by `HTML`.
+- Docs: `SerpOptions.Page` is 1–3, not 1–100. Google requires sign-in beyond page 3, so the server rejects a higher `Page` with a 400 (not billed). `Pages` is 1–3: a run that would go past page 3 stops there and is billed for the pages returned. No client-side range checks.
+- `SerpPagination.PagesCapped` (`pages_capped`): true when the run stopped at page 3. `Next` is also nil after page 3.
 
 ## 4.3.0 — 2026-10-24
 ### Added

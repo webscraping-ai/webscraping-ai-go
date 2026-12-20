@@ -139,13 +139,18 @@ type SerpRelatedSearch struct {
 // SerpPagination mirrors SerpResult.pagination.
 type SerpPagination struct {
 	Current int `json:"current"`
-	// Next is the next page number; nil when no further page is offered.
+	// Next is the next page number; nil when no further page is offered
+	// and after page 3, beyond which Google requires sign-in.
 	Next *int `json:"next,omitempty"`
 	// PagesReturned is how many pages came back (and were billed); set
 	// only when SerpOptions.Pages is above 1. It can be lower than Pages
 	// when Google has no further page or a later page couldn't be
 	// fetched.
 	PagesReturned *int `json:"pages_returned,omitempty"`
+	// PagesCapped is true when Page+Pages-1 went past page 3, where
+	// Google requires sign-in, so the run stopped at page 3. The API
+	// omits it otherwise, which decodes as false.
+	PagesCapped bool `json:"pages_capped,omitempty"`
 }
 
 // SerpLocation is one entry of the Client.SerpLocations response.

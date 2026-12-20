@@ -126,15 +126,17 @@ type SerpOptions struct {
 	// parameter). API default: "en".
 	HL string
 	// Page is the results page number, starting at 1 (10 results per
-	// page). API default: 1. Values below 1 are rejected client-side;
-	// the server rejects a page above 100 with a 400 (not billed).
+	// page), from 1 to 3. API default: 1. Values below 1 are rejected
+	// client-side; Google requires sign-in beyond page 3, so the server
+	// rejects a page above 3 with a 400 (not billed).
 	Page *int
 	// Pages is the number of consecutive results pages to fetch in one
-	// call, starting at Page (1 to 5, API default 1). Duplicates across
+	// call, starting at Page (1 to 3, API default 1). Duplicates across
 	// pages are removed, Position counts through the combined list and
-	// each result gets a Page. Billed per results page returned. Values
-	// below 1 are rejected client-side; the server rejects more than 5
-	// (or Page+Pages-1 above 100) with a 400 (not billed).
+	// each result gets a Page. Billed per results page returned. A run
+	// that would go past page 3, where Google requires sign-in, stops
+	// there (SerpPagination.PagesCapped). Values below 1 are rejected
+	// client-side; the server checks the range.
 	Pages *int
 	// Location is where the search runs from: a location name such as
 	// "Austin,Texas,United States" or "Austin, TX", or an id from
