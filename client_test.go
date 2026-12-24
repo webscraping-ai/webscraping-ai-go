@@ -720,7 +720,7 @@ func TestClient_Serp_LocationAndPages(t *testing.T) {
 	}
 }
 
-func TestClient_Serp_PagesCappedAtPage3(t *testing.T) {
+func TestClient_Serp_PagesCapped(t *testing.T) {
 	srv, _ := newTestServer(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = w.Write([]byte(`{"organic_results":[],"pagination":{"current":2,"pages_returned":2,"pages_capped":true}}`))
 	})

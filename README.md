@@ -147,8 +147,8 @@ apply. Billed per results page returned (see [pricing](https://webscraping.ai/do
 `Serp` rejects a blank (empty or whitespace-only) `Q`, a `Page`, `Pages` or
 `Radius` below 1, and a non-finite `Lat`/`Lon` (NaN, ±Inf) before sending
 anything. The server also rejects these with a 400 (not billed); checking
-client-side saves the round trip. Pages are 1–3: Google requires sign-in
-beyond page 3, so the server rejects a `Page` above 3 with a 400.
+client-side saves the round trip. Upper limits are checked by the server
+(see the [API docs](https://webscraping.ai/docs#serp)).
 
 ```go
 page := 2
@@ -157,7 +157,7 @@ serp, err := client.Serp(ctx, &webscrapingai.SerpOptions{
     Engine: "google",          // optional, default "google" (only engine today)
     GL:     "de",              // optional two-letter country; default: the country of Location, Lat/Lon or UULE, otherwise "us"
     HL:     "de",              // optional two-letter language, default "en"
-    Page:   &page,             // optional, 1-3, 10 results per page (server rejects > 3 with a 400)
+    Page:   &page,             // optional results page to fetch, 1-based, 10 results per page
 })
 if err != nil {
     log.Fatal(err)
@@ -188,17 +188,16 @@ Optional response fields (`Snippet`, `Date`, `ShowingResultsFor`,
 Every search runs from one fixed location — `Location`, `Lat` + `Lon`, or
 `UULE`, otherwise the capital of the `GL` country — so repeats and later
 pages are consistent. `GL` defaults to the location's country. `Pages`
-(1–3) fetches consecutive pages starting at `Page` as one de-duplicated
-list, billed per page returned. A run that would go past page 3, where
-Google requires sign-in, stops there and is billed for the pages returned;
-`Pagination.PagesCapped` is then `true`.
+fetches consecutive pages starting at `Page` as one de-duplicated list,
+billed per page returned. The API may stop early;
+`Pagination.PagesCapped` is true when it stopped at its page limit.
 
 ```go
 pages := 2
 serp, err := client.Serp(ctx, &webscrapingai.SerpOptions{
     Q:        "coffee machines",
     Location: "Austin, TX", // or "Austin,Texas,United States", or an id such as "1026201"
-    Pages:    &pages,       // 1-3
+    Pages:    &pages,       // consecutive pages from Page
 })
 if err != nil {
     log.Fatal(err)
