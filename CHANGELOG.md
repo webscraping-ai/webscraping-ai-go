@@ -14,7 +14,7 @@ documented in this file.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or null. `GL` defaults to the country of `Location`, `Lat`/`Lon` or `UULE`, otherwise `us`. The `/data` example now shows type `book` and currency `£`. `/data` can return retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `Question`/`Fields` a 500 `ai_unavailable` (not charged).
 - `cmd/smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits`; `RemainingAPICalls` is deprecated (alias of the monthly count). Docs: examples and `cmd/smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultiple` docs say the response holds one array per selector, in request order; `JSScript` is only run by `HTML`.
-- Docs: `SerpOptions.Page`/`Pages` no longer state numeric limits (the old 1–100 and 1–5 were wrong); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- Docs: `SerpOptions.Page`/`Pages` no longer state numeric limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
 - `SerpPagination.PagesCapped` (`pages_capped`): true when the API stopped a `Pages` run at its page limit.
 
 ## 4.3.0 — 2026-10-24
