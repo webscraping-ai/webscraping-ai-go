@@ -132,9 +132,11 @@ type SerpOptions struct {
 	// Pages is the number of consecutive results pages to fetch in one
 	// call, starting at Page (API default 1). Duplicates across pages
 	// are removed, Position counts through the combined list and each
-	// result gets a Page. Billed per results page returned; the API may
-	// stop early (SerpPagination.PagesCapped). Values below 1 are
-	// rejected client-side; the server checks the range.
+	// result gets a Page. Billed per results page returned. A run can
+	// return fewer pages (SerpPagination.PagesReturned); a run past the
+	// API's page limit is cut short, not rejected
+	// (SerpPagination.PagesCapped). Values below 1 are rejected
+	// client-side.
 	Pages *int
 	// Location is where the search runs from: a location name such as
 	// "Austin,Texas,United States" or "Austin, TX", or an id from
