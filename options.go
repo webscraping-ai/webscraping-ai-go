@@ -127,14 +127,16 @@ type SerpOptions struct {
 	HL string
 	// Page is the results page number, starting at 1 (10 results per
 	// page). API default: 1. Values below 1 are rejected client-side;
-	// the server rejects a page above 100 with a 400 (not billed).
+	// the server checks the upper limit (a 400, not billed).
 	Page *int
 	// Pages is the number of consecutive results pages to fetch in one
-	// call, starting at Page (1 to 5, API default 1). Duplicates across
-	// pages are removed, Position counts through the combined list and
-	// each result gets a Page. Billed per results page returned. Values
-	// below 1 are rejected client-side; the server rejects more than 5
-	// (or Page+Pages-1 above 100) with a 400 (not billed).
+	// call, starting at Page (API default 1). Duplicates across pages
+	// are removed, Position counts through the combined list and each
+	// result gets a Page. Billed per results page returned. A run can
+	// return fewer pages (SerpPagination.PagesReturned); a run past the
+	// API's page limit is cut short, not rejected
+	// (SerpPagination.PagesCapped). Values below 1 are rejected
+	// client-side.
 	Pages *int
 	// Location is where the search runs from: a location name such as
 	// "Austin,Texas,United States" or "Austin, TX", or an id from
