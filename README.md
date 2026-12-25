@@ -21,7 +21,7 @@ convention for modules at major version ≥ 2. The version line is kept
 in lockstep with the other WebScraping.AI SDKs (Ruby, Python, PHP,
 JavaScript, Java, .NET — all on the 4.x line).
 
-Requires Go 1.22 or newer. Zero runtime dependencies — uses the standard
+Requires Go 1.26 or newer. Zero runtime dependencies — uses the standard
 library's `net/http`.
 
 ## Quick start
