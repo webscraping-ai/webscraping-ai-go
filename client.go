@@ -273,7 +273,7 @@ func (c *Client) Fields(ctx context.Context, opts *FieldsOptions) (*FieldsResult
 //
 // Every search runs from one fixed location (opts.Location, opts.Lat
 // and opts.Lon, or opts.UULE; otherwise the capital of the GL country),
-// so repeats and later pages stay consistent. opts.Pages fetches up to 5
+// so repeats and later pages stay consistent. opts.Pages fetches
 // consecutive pages in one call as one de-duplicated list.
 //
 // opts.Q must not be blank; opts.Page, opts.Pages and opts.Radius, when
