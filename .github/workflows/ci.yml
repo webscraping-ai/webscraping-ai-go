@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go: ['1.22', '1.23', '1.24']
+        go: ['1.26', '1.27']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -33,11 +33,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Lint runs on a newer Go than the test matrix: staticcheck 2026.1 needs
-      # Go >= 1.25, and setup-go sets GOTOOLCHAIN=local (no auto-download).
+      # Lint runs on the newest Go in the test matrix. staticcheck 2026.2.x is
+      # the first release that reads Go 1.27 export data (2026.1 fails with
+      # "export data version 5 is greater than maximum supported version 2").
       - uses: actions/setup-go@v7
         with:
-          go-version: '1.25'
+          go-version: '1.27'
           cache: true
       - name: gofmt
         # Fails if any source file isn't already gofmt-formatted.
@@ -51,7 +52,7 @@ jobs:
           fi
       - name: staticcheck
         run: |
-          go install honnef.co/go/tools/cmd/staticcheck@2026.1
+          go install honnef.co/go/tools/cmd/staticcheck@2026.2.2
           staticcheck ./...
 
   release-tag-check:
