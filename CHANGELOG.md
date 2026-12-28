@@ -9,13 +9,13 @@ documented in this file.
 - Deprecated `SerpSearchInformation.TotalResults` (`SerpResult.SearchInformation.TotalResults`): the API no longer returns `total_results`, so it is always nil. The field stays for compatibility.
 - Docs: `Text` returns the page as Markdown (boilerplate stripped), not "visible text". `SelectedMultiple`'s doc said `Selectors` was optional and that an empty list returned the whole page; it is required, and without it the API returns `[[]]` (billed).
 - Docs: `DataOptions.Country` has no fixed `"us"` default. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country; everything else uses `us`.
-- Docs: `Timeout` max is 25000 ms (larger values are capped); `JSTimeout` max is 20000 ms. `Proxy` also accepts `"auto"` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `CustomProxy`).
+- Docs: `Proxy` also accepts `"auto"` (tries datacenter, then residential, then stealth; bills only the tier that worked; not with `CustomProxy`).
 - Docs: `Selected` without a selector, or with one that matches nothing, returns a 400 "Element not found"; it never returns the whole page. `Format: "json"` wraps the body as `{"result": ...}`, not `{"html": ...}`.
 - Docs: `/ai/fields`' `result` wrapper is no longer described as drift from the spec; values are strings or null. `GL` defaults to the country of `Location`, `Lat`/`Lon` or `UULE`, otherwise `us`. The `/data` example now shows type `book` and currency `£`. `/data` can return retryable 500s with `error_code` `timeout` or `ai_unavailable`, and `Question`/`Fields` a 500 `ai_unavailable` (not charged).
 - `cmd/smoke` accepts a 500 `ai_unavailable` from `/data` on a page without a dedicated parser.
 - Requires Go 1.26 or newer (`go.mod` declared `go 1.22`; 1.22–1.25 are end-of-life). CI tests on Go 1.26 and 1.27; lint runs on Go 1.27 with staticcheck 2026.2.2, and `mise.toml` pins Go 1.27.
 - `AccountInfo` gains `RemainingMonthlyCredits`, `RemainingPaygCredits` and `RemainingTotalCredits`; `RemainingAPICalls` is deprecated (alias of the monthly count). Docs: examples and `cmd/smoke` use `title`/`p` selectors (example.com no longer has an `<h1>`); `SelectedMultiple` docs say the response holds one array per selector, in request order; `JSScript` is only run by `HTML`.
-- Docs: `SerpOptions.Page`/`Pages` no longer state numeric limits (the old 1–100 and 1–5 are out of date); the current limits are in the API docs (https://webscraping.ai/docs#serp).
+- Docs: exact API limits (`Timeout`, `JSTimeout`, `SerpOptions.Page`/`Pages`/`Radius`, `SerpLocationsOptions.Limit`) are no longer stated; the current limits are in the API docs (https://webscraping.ai/docs).
 - `SerpPagination.PagesCapped` (`pages_capped`): true when the API stopped a `Pages` run at its page limit.
 
 ## 4.3.0 — 2026-10-24
