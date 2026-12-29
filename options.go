@@ -9,13 +9,14 @@ type CommonOptions struct {
 	// Headers are custom HTTP headers forwarded to the target page.
 	Headers map[string]string
 	// Timeout is the maximum target-page-retrieval time in milliseconds
-	// (API default: 10000, max 25000; larger values are capped).
+	// (API default: 10000; the API caps larger values, see
+	// https://webscraping.ai/docs).
 	Timeout *int
 	// JS toggles execution of on-page JavaScript via the headless
 	// browser. API default: true.
 	JS *bool
 	// JSTimeout is the maximum JS rendering time in milliseconds after
-	// page load (API default: 2000, max 20000).
+	// page load (API default: 2000).
 	JSTimeout *int
 	// WaitFor is a CSS selector to wait for before returning content.
 	WaitFor string
@@ -147,17 +148,18 @@ type SerpOptions struct {
 	// UULE is a Google-encoded location ("w+CAIQICI…" or "a+…"). Cannot
 	// be combined with Location, Lat or Lon.
 	UULE string
-	// Lat is the latitude of the search origin in decimal degrees (-90
-	// to 90). Requires Lon; cannot be combined with Location or UULE.
+	// Lat is the latitude of the search origin in decimal degrees.
+	// Requires Lon; cannot be combined with Location or UULE.
 	// Must be finite (NaN and ±Inf are rejected client-side). Sent as a
 	// plain decimal with at most 7 fractional digits.
 	Lat *float64
-	// Lon is the longitude of the search origin in decimal degrees (-180
-	// to 180). Requires Lat; cannot be combined with Location or UULE.
+	// Lon is the longitude of the search origin in decimal degrees.
+	// Requires Lat; cannot be combined with Location or UULE.
 	// Must be finite. Sent like Lat.
 	Lon *float64
-	// Radius is the radius in meters around Location or Lat/Lon (1 to
-	// 1000). Values below 1 are rejected client-side.
+	// Radius is the radius in meters around Location or Lat/Lon.
+	// Values below 1 are rejected client-side; the server checks the
+	// upper limit (a 400, not billed).
 	Radius *int
 }
 
@@ -167,9 +169,9 @@ type SerpLocationsOptions struct {
 	// Q is part of a location name, e.g. "austin". Matches English
 	// names. Empty returns the most populous locations. Sent as given.
 	Q string
-	// Limit is the maximum number of locations to return (1 to 10, API
+	// Limit is the maximum number of locations to return (API
 	// default 10). Values below 1 are rejected client-side; the server
-	// rejects more than 10 with a 400.
+	// checks the upper limit.
 	Limit *int
 }
 

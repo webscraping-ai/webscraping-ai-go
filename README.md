@@ -219,7 +219,7 @@ if n := serp.Pagination.PagesReturned; n != nil {
 
 Instead of `Location`, pass `Lat` and `Lon` (`*float64`, decimal degrees;
 sent as plain decimals with up to 7 fractional digits) or a Google-encoded
-`UULE`; `Radius` (meters, 1–1000) applies to `Location` or `Lat`/`Lon`.
+`UULE`; `Radius` (meters) applies to `Location` or `Lat`/`Lon`.
 Which of these combine is checked by the server (a 400, not billed).
 `SearchParameters.Pages`, `Pagination.PagesReturned` and each result's
 `Page` are set only when `Pages` is above 1. `LocationRequested` is the
@@ -231,7 +231,7 @@ the point the search ran from, including that fallback (`nil` only when
 not sent.
 
 `SerpLocations` looks up location names (`GET /serp/locations`, free and
-needs no API key). It matches English names and returns up to 10
+needs no API key). It matches English names and returns the matching
 locations, most populous first; pass a result's `CanonicalName` (or `ID`)
 as `Location`:
 
@@ -239,7 +239,7 @@ as `Location`:
 limit := 3
 locations, err := client.SerpLocations(ctx, &webscrapingai.SerpLocationsOptions{
     Q:     "austin", // optional; empty returns the most populous locations
-    Limit: &limit,   // optional, 1-10 (default 10)
+    Limit: &limit,   // optional (default 10)
 })
 if err != nil {
     log.Fatal(err)

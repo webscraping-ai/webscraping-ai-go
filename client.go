@@ -336,7 +336,7 @@ func (c *Client) Serp(ctx context.Context, opts *SerpOptions) (*SerpResult, erro
 // key; the client sends its key as usual. opts may be nil.
 //
 // opts.Limit, when set, must be >= 1 (checked before any request); the
-// server rejects a Limit above 10 with a 400.
+// server checks the upper limit.
 func (c *Client) SerpLocations(ctx context.Context, opts *SerpLocationsOptions) ([]SerpLocation, error) {
 	if opts == nil {
 		opts = &SerpLocationsOptions{}
